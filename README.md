@@ -78,6 +78,14 @@ tokenguard activate <YOUR_CREEM_LICENSE_KEY>
 
 ---
 
+### Companion Tool: Agent Usage Radar (`npx agent-usage-radar scan`)
+
+Want to audit **actual historical token spend, prompt cache hit rate, and AIGC credits** across **28+ local AI agents & IDEs** (OpenAI Codex, Claude Code, Google Antigravity, Nous Hermes in WSL2, Cursor, Cline/Roo, Dreamina)? Try our companion zero-dependency local auditor & stdio MCP server:
+- **GitHub (MIT core + 74/74 tests):** [`augustfu-droid/agent-usage-radar`](https://github.com/augustfu-droid/agent-usage-radar)
+- **npm:** [`agent-usage-radar`](https://www.npmjs.com/package/agent-usage-radar) · **Live Benchmark:** [kestreldevtools.site/radar.html](https://kestreldevtools.site/radar.html)
+
+---
+
 ## Privacy & Security
 
 - **100% local execution**: your source code, git diffs, and session logs never leave your machine.
