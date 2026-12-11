@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tokenguard": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tokenguard-mcp@1.0.1",
+        "mcp"
+      ]
+    }
+  }
+}
