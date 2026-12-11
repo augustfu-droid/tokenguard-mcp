@@ -1,0 +1,22 @@
+{
+  "name": "tokenguard-mcp",
+  "displayName": "TokenGuard MCP",
+  "version": "1.0.1",
+  "description": "Zero-dependency local prompt token budgeter, repository context packer, and secret-leak guard stdio MCP server.",
+  "author": {
+    "name": "Kestrel DevTools",
+    "url": "https://kestreldevtools.site/"
+  },
+  "homepage": "https://augustfu-droid.github.io/tokenguard-mcp/",
+  "privacyPolicyUrl": "https://kestreldevtools.site/privacy.html",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "token-budget",
+    "context-packer",
+    "secret-scanner",
+    "devtools",
+    "llm"
+  ],
+  "mcpServers": "./.mcp.json"
+}
