@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 
 export const DEFAULT_CHECKOUT_URL = process.env.TOKENGUARD_CHECKOUT_URL
-  || 'https://augustfu-droid.github.io/tokenguard-mcp/';
+  || 'https://kestreldevtools.site/#software';
 
 export const DEFAULT_LICENSE_API = process.env.TOKENGUARD_LICENSE_API
   || 'https://creem-license-proxy.kestrel-devtools.workers.dev';
@@ -103,7 +103,7 @@ function resolveProvider(key, options = {}, stored = null) {
   if (options.polarOrgId || process.env.TOKENGUARD_POLAR_ORG_ID) return 'polar';
   if (options.payhipProductKey || process.env.TOKENGUARD_PAYHIP_PRODUCT_KEY) return 'payhip';
   if (options.gumroadProductId || process.env.TOKENGUARD_GUMROAD_PRODUCT_ID) return 'gumroad';
-  if (options.apiBase || process.env.TOKENGUARD_LICENSE_API) return 'creem';
+  if (options.apiBase || DEFAULT_LICENSE_API) return 'creem';
   return 'unconfigured';
 }
 
