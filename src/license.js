@@ -109,7 +109,7 @@ function resolveProvider(key, options = {}, stored = null) {
 
 async function callCreemProxy(endpoint, payload, apiBase) {
   const base = String(apiBase || '').replace(/\/+$/, '');
-  if (!base || base.includes('REPLACE_WITH_YOUR_WORKER')) {
+  if (!base || !/^https?:\/\//i.test(base)) {
     throw new Error(
       'Creem license proxy URL is not configured. Set TOKENGUARD_LICENSE_API or use zero-proxy Polar (TOKENGUARD_POLAR_ORG_ID), Payhip (TOKENGUARD_PAYHIP_PRODUCT_KEY), Gumroad (TOKENGUARD_GUMROAD_PRODUCT_ID), or offline TG1 tokens.',
     );

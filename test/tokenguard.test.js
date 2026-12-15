@@ -329,3 +329,30 @@ test('Zero-proxy license backends: Offline Ed25519 TG1, Polar.sh, Payhip, and Gu
     await fs.rm(homeDir, { recursive: true, force: true });
   }
 });
+
+test('Creem proxy rejects missing or non-HTTP(S) apiBase URLs cleanly', async () => {
+  const homeDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tokenguard-bad-url-'));
+  const prevHome = process.env.TOKENGUARD_HOME;
+  const prevKey = process.env.TOKENGUARD_LICENSE_KEY;
+  process.env.TOKENGUARD_HOME = homeDir;
+  process.env.TOKENGUARD_LICENSE_KEY = 'TG-PRO-INVALID-URL-TEST';
+
+  try {
+    for (const badBase of ['   ', 'not-a-url', 'ftp://proxy.example.invalid']) {
+      await assert.rejects(
+        () => activateLicense('TG-PRO-INVALID-URL-TEST', { provider: 'creem', apiBase: badBase }),
+        /Creem license proxy URL is not configured/,
+      );
+      const st = await getLicenseStatus({ provider: 'creem', apiBase: badBase, forceRemote: true });
+      assert.equal(st.active, false);
+      assert.equal(st.tier, 'free');
+      assert.match(st.reason, /Creem license proxy URL is not configured/);
+    }
+  } finally {
+    if (prevHome === undefined) delete process.env.TOKENGUARD_HOME;
+    else process.env.TOKENGUARD_HOME = prevHome;
+    if (prevKey === undefined) delete process.env.TOKENGUARD_LICENSE_KEY;
+    else process.env.TOKENGUARD_LICENSE_KEY = prevKey;
+    await fs.rm(homeDir, { recursive: true, force: true });
+  }
+});

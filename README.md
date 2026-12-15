@@ -4,6 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Node.js >= 20](https://img.shields.io/badge/Node.js-%3E%3D20-blue.svg)](https://nodejs.org)
+[![Open VSX Version](https://img.shields.io/open-vsx/v/kestrel-devtools/tokenguard-vscode?label=Open%20VSX&color=38BDF8)](https://open-vsx.org/extension/kestrel-devtools/tokenguard-vscode)
 [![TokenGuard MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/augustfu-droid/tokenguard-mcp/badges/score.svg)](https://glama.ai/mcp/servers/augustfu-droid/tokenguard-mcp)
 [![M8ven Trust Grade](https://m8ven.ai/badge/mcp/augustfu-droid/tokenguard-mcp)](https://m8ven.ai/mcp/augustfu-droid/tokenguard-mcp?s=readme)
 
@@ -22,9 +23,9 @@ npx tokenguard-mcp pack . --budget 24000 --format xml --out context.xml
 npx tokenguard-mcp diff --base main
 ```
 
-### VS Code / Cursor / Windsurf Extension (Free `.vsix`)
+### VS Code / Cursor / Windsurf Extension (Open VSX & Free `.vsix`)
 
-Prefer live token & USD estimates in your editor status bar plus real-time secret-leak squiggles? Install from the dedicated open-source extension repository ([`augustfu-droid/vscode-tokenguard`](https://github.com/augustfu-droid/vscode-tokenguard)):
+Prefer live token & USD estimates in your editor status bar plus real-time secret-leak squiggles? Install [`kestrel-devtools.tokenguard-vscode`](https://open-vsx.org/extension/kestrel-devtools/tokenguard-vscode) from Open VSX or grab the `.vsix` from [`augustfu-droid/vscode-tokenguard`](https://github.com/augustfu-droid/vscode-tokenguard):
 
 ```bash
 curl -LO https://github.com/augustfu-droid/vscode-tokenguard/releases/download/v1.0.0/tokenguard-vscode-1.0.0.vsix
@@ -81,8 +82,8 @@ tokenguard activate <YOUR_CREEM_LICENSE_KEY>
 
 ### Companion Tool: Agent Usage Radar (`npx agent-usage-radar scan`)
 
-Want to audit **actual historical token spend, prompt cache hit rate, and AIGC credits** across **28+ local AI agents & IDEs** (OpenAI Codex, Claude Code, Google Antigravity, Nous Hermes in WSL2, Cursor, Cline/Roo, Dreamina)? Try our companion zero-dependency local auditor & stdio MCP server:
-- **GitHub (MIT core + 74/74 tests):** [`augustfu-droid/agent-usage-radar`](https://github.com/augustfu-droid/agent-usage-radar)
+Want to audit **actual historical token spend, prompt cache hit rate, and AIGC credits** across **38+ local AI agents & IDEs** (OpenAI Codex, Claude Code, Google Antigravity, Nous Hermes in WSL2, Cursor, Cline/Roo, Dreamina)? Try our companion zero-dependency local auditor & stdio MCP server:
+- **GitHub (MIT core + 88/88 tests):** [`augustfu-droid/agent-usage-radar`](https://github.com/augustfu-droid/agent-usage-radar)
 - **npm:** [`agent-usage-radar`](https://www.npmjs.com/package/agent-usage-radar) · **Live Benchmark:** [kestreldevtools.site/radar.html](https://kestreldevtools.site/radar.html)
 
 ---
