@@ -28,10 +28,10 @@ npx tokenguard-mcp diff --base main
 Prefer live token & USD estimates in your editor status bar plus real-time secret-leak squiggles? Install [`kestrel-devtools.tokenguard-vscode`](https://open-vsx.org/extension/kestrel-devtools/tokenguard-vscode) from Open VSX or grab the `.vsix` from [`augustfu-droid/vscode-tokenguard`](https://github.com/augustfu-droid/vscode-tokenguard):
 
 ```bash
-curl -LO https://github.com/augustfu-droid/vscode-tokenguard/releases/download/v1.0.0/tokenguard-vscode-1.0.0.vsix
-code --install-extension tokenguard-vscode-1.0.0.vsix
+curl -LO https://github.com/augustfu-droid/vscode-tokenguard/releases/download/v1.1.0/tokenguard-vscode-1.1.0.vsix
+code --install-extension tokenguard-vscode-1.1.0.vsix
 # or in Cursor / Windsurf:
-cursor --install-extension tokenguard-vscode-1.0.0.vsix
+cursor --install-extension tokenguard-vscode-1.1.0.vsix
 ```
 
 ---
