@@ -1,7 +1,7 @@
 {
   "name": "tokenguard-mcp",
   "displayName": "TokenGuard MCP",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Zero-dependency local prompt token budgeter, repository context packer, and secret-leak guard stdio MCP server.",
   "author": {
     "name": "Kestrel DevTools",

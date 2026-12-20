@@ -7,7 +7,7 @@ import { scanRepo } from './scanner.js';
 
 const SERVER_INFO = {
   name: 'tokenguard-mcp',
-  version: '1.0.0',
+  version: '1.0.2',
 };
 
 export const MCP_TOOLS = [

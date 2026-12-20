@@ -14,7 +14,7 @@ import { packRepoContext } from '../src/packer.js';
 import { estimateMultiModelCosts, estimateTokens, MODEL_PRICING } from '../src/pricing.js';
 import { scanRepo } from '../src/scanner.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.2';
 
 function parseArgs(argv) {
   const positionals = [];
