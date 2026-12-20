@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { MODEL_PRICING, estimateCostUsd } from '../src/pricing.js';
 
 const ROOT = path.resolve('.');
 const BIN_PATH = path.join(ROOT, 'bin', 'tokenguard.js');
@@ -93,4 +94,13 @@ test('CLI --version and --help match package.json version', () => {
   const helpRes = spawnSync(process.execPath, [BIN_PATH, '--help'], { encoding: 'utf8', windowsHide: true });
   assert.equal(helpRes.status, 0);
   assert.match(helpRes.stdout, new RegExp(`TokenGuard v${pkg.version.replace(/\./g, '\\.')}`));
+});
+
+test('pricing catalog includes Dec 2026 flagship models alongside legacy aliases', () => {
+  for (const id of ['claude-sonnet-5.5', 'gpt-6.3-astra', 'gemini-4-carbon', 'deepseek-v4-pro', 'qwen4-max', 'claude-sonnet-4']) {
+    assert.ok(MODEL_PRICING[id], `Missing model ${id}`);
+    const est = estimateCostUsd(100_000, 10_000, id);
+    assert.equal(est.model, id);
+    assert.ok(est.totalCostUsd > 0);
+  }
 });

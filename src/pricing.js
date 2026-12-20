@@ -4,6 +4,21 @@
  */
 
 export const MODEL_PRICING = {
+  // Dec 2026 flagship models (synced with kestreldevtools.site/calc.html)
+  'claude-sonnet-5.5': { label: 'Claude Sonnet 5.5', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1000000 },
+  'claude-fable-5.2': { label: 'Claude Fable 5.2', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1000000 },
+  'gpt-6.3-astra': { label: 'GPT-6.3 Astra', inputPer1M: 8.00, outputPer1M: 40.00, contextWindow: 1050000 },
+  'gpt-6.2-sol': { label: 'GPT-6.2 Sol', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1050000 },
+  'gemini-4-carbon': { label: 'Gemini 4 Carbon', inputPer1M: 4.00, outputPer1M: 20.00, contextWindow: 1048576 },
+  'deepseek-v4-pro': { label: 'DeepSeek V4 Pro', inputPer1M: 1.32, outputPer1M: 3.96, contextWindow: 1000000 },
+  'gemini-4-hydrogen': { label: 'Gemini 4 Hydrogen', inputPer1M: 1.50, outputPer1M: 7.50, contextWindow: 1048576 },
+  'deepseek-v4.1-flash': { label: 'DeepSeek V4.1 Flash', inputPer1M: 0.034, outputPer1M: 0.60, contextWindow: 1048576 },
+  'qwen4-max': { label: 'Qwen4-Max', inputPer1M: 1.50, outputPer1M: 4.50, contextWindow: 1000000 },
+  'glm-5.4': { label: 'GLM-5.4', inputPer1M: 1.40, outputPer1M: 4.40, contextWindow: 1048576 },
+  'kimi-k3.1-pro': { label: 'Kimi K3.1 Pro', inputPer1M: 2.00, outputPer1M: 10.00, contextWindow: 1048576 },
+  'minimax-m4': { label: 'MiniMax M4', inputPer1M: 0.80, outputPer1M: 3.10, contextWindow: 1048576 },
+  'grok-4.7': { label: 'Grok 4.7', inputPer1M: 2.00, outputPer1M: 6.00, contextWindow: 500000 },
+  // Legacy aliases kept for backwards compatibility
   'claude-sonnet-4': { label: 'Claude Sonnet 4', inputPer1M: 3.00, outputPer1M: 15.00, contextWindow: 200000 },
   'claude-opus-4': { label: 'Claude Opus 4', inputPer1M: 15.00, outputPer1M: 75.00, contextWindow: 200000 },
   'claude-haiku-3.5': { label: 'Claude Haiku 3.5', inputPer1M: 0.80, outputPer1M: 4.00, contextWindow: 200000 },

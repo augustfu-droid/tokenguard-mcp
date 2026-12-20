@@ -54,7 +54,7 @@ Add to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, or Cla
 Exposed MCP tools:
 - `scan_repo_tokens` — Inspect token counts, context hogs, and multi-model cost before reading giant files.
 - `pack_repo_context` — Pack high-signal files within an exact token budget (`full` free, `skeleton` Pro).
-- `estimate_prompt_cost` — Estimate input + output USD cost across 10 major 2026 models.
+- `estimate_prompt_cost` — Estimate input + output USD cost across 20+ Dec 2026 models (Claude 5.5 / Fable 5.2, GPT-6.3 Astra / 6.2 Sol, Gemini 4, DeepSeek V4, Qwen4, GLM-5.4, Kimi K3.1, MiniMax M4, Grok 4.7).
 - `check_repo_budget_and_secrets` *(Pro)* — Enforce token/cost ceilings and catch leaked keys.
 
 ---
@@ -83,8 +83,8 @@ tokenguard activate <YOUR_CREEM_LICENSE_KEY>
 ### Companion Tool: Agent Usage Radar (`npx agent-usage-radar scan`)
 
 Want to audit **actual historical token spend, prompt cache hit rate, and AIGC credits** across **38+ local AI agents & IDEs** (OpenAI Codex, Claude Code, Google Antigravity, Nous Hermes in WSL2, Cursor, Cline/Roo, Dreamina)? Try our companion zero-dependency local auditor & stdio MCP server:
-- **GitHub (MIT core + 88/88 tests):** [`augustfu-droid/agent-usage-radar`](https://github.com/augustfu-droid/agent-usage-radar)
-- **npm:** [`agent-usage-radar`](https://www.npmjs.com/package/agent-usage-radar) · **Live Benchmark:** [kestreldevtools.site/radar.html](https://kestreldevtools.site/radar.html)
+- **GitHub (MIT core + 105/105 tests + Official MCP Registry):** [`augustfu-droid/agent-usage-radar`](https://github.com/augustfu-droid/agent-usage-radar)
+- **npm:** [`agent-usage-radar`](https://www.npmjs.com/package/agent-usage-radar) · **Live Benchmark:** [kestreldevtools.site/radar.html](https://kestreldevtools.site/radar.html) · **Free Token Cost Calculator:** [kestreldevtools.site/calc.html](https://kestreldevtools.site/calc.html)
 
 ---
 
