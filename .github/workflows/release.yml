@@ -65,7 +65,7 @@ jobs:
       - name: Pack and check the tarball actually contains CLI and MCP entrypoints
         run: |
           npm pack --dry-run 2>&1 | tee /tmp/pack.txt
-          for must in bin/tokenguard.js src/index.js src/mcp.js src/license.js src/scanner.js src/packer.js src/guard.js src/audit.js src/pricing.js; do
+          for must in bin/tokenguard.js src/cli.js src/index.js src/mcp.js src/license.js src/scanner.js src/packer.js src/guard.js src/audit.js src/pricing.js; do
             grep -q "$must" /tmp/pack.txt || { echo "tarball is missing $must" >&2; exit 1; }
           done
 
@@ -108,3 +108,32 @@ jobs:
 
       - name: Publish server.json to Official MCP Registry
         run: ./mcp-publisher publish server.json
+
+  github-release:
+    needs: publish
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Pack tarball and attach SHA-256 to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pkg="$(node -p "require('./package.json').version")"
+          tag="v${pkg}"
+          tgz="$(npm pack --silent | tail -n 1)"
+          sha256sum "${tgz}" > "${tgz}.sha256"
+          if gh release view "${tag}" >/dev/null 2>&1; then
+            gh release upload "${tag}" "${tgz}" "${tgz}.sha256" --clobber
+          else
+            gh release create "${tag}" "${tgz}" "${tgz}.sha256" --title "${tag}" --generate-notes
+          fi

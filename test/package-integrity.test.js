@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { MODEL_PRICING, estimateCostUsd } from '../src/pricing.js';
@@ -58,11 +59,21 @@ test('package.json, server.json, plugin manifests, and OIDC release.yml are alig
   assert.match(releaseYml, /id-token:\s*write/);
   assert.match(releaseYml, /npm publish --provenance --access public/);
   assert.match(releaseYml, /publish-mcp-registry:/);
+  assert.match(releaseYml, /github-release:/);
+  assert.match(releaseYml, /src\/cli\.js/);
   const activeReleaseLines = releaseYml
     .split(/\r?\n/)
     .filter((line) => !line.trim().startsWith('#'))
     .join('\n');
   assert.equal(activeReleaseLines.includes('NODE_AUTH_TOKEN'), false);
+
+  for (const page of ['docs/index.html', 'site/index.html']) {
+    const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    assert.ok(html.includes(`tokenguard-mcp@${pkg.version}`), `${page} must reference tokenguard-mcp@${pkg.version}`);
+    assert.ok(html.includes('creem.io/login'), `${page} must include Creem customer portal retrieval steps`);
+  }
+  const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
+  assert.equal(lock.version, pkg.version, 'package-lock.json version must match package.json');
 });
 
 test('all JSON and text files are BOM-free UTF-8 and Zero-PII', () => {
@@ -94,6 +105,34 @@ test('CLI --version and --help match package.json version', () => {
   const helpRes = spawnSync(process.execPath, [BIN_PATH, '--help'], { encoding: 'utf8', windowsHide: true });
   assert.equal(helpRes.status, 0);
   assert.match(helpRes.stdout, new RegExp(`TokenGuard v${pkg.version.replace(/\./g, '\\.')}`));
+});
+
+test('bin entrypoint has zero static imports (Node >=20 guard runs first) and read-only commands leave clean HOME untouched', () => {
+  const binSrc = fs.readFileSync(BIN_PATH, 'utf8');
+  assert.equal(/^\s*import\s+/m.test(binSrc), false, 'bin/tokenguard.js must not have static imports before Node version guard');
+  assert.match(binSrc, /major\s*<\s*20/);
+
+  const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'tokenguard-clean-home-'));
+  try {
+    const cleanEnv = {
+      ...process.env,
+      HOME: tmpHome,
+      USERPROFILE: tmpHome,
+      TOKENGUARD_HOME: path.join(tmpHome, '.tokenguard'),
+    };
+    delete cleanEnv.TOKENGUARD_LICENSE_KEY;
+    for (const cliArgs of [['--version'], ['--help'], ['status'], ['pricing']]) {
+      const res = spawnSync(process.execPath, [BIN_PATH, ...cliArgs], {
+        encoding: 'utf8',
+        windowsHide: true,
+        env: cleanEnv,
+      });
+      assert.equal(res.status, 0, `tokenguard ${cliArgs.join(' ')} failed: ${res.stderr}`);
+    }
+    assert.deepEqual(fs.readdirSync(tmpHome), [], 'Read-only CLI commands must not create files in clean HOME');
+  } finally {
+    fs.rmSync(tmpHome, { recursive: true, force: true });
+  }
 });
 
 test('pricing catalog includes Dec 2026 flagship models alongside legacy aliases', () => {

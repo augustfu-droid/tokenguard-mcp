@@ -74,9 +74,24 @@ Exposed MCP tools:
 
 👉 **Get TokenGuard Pro ($19 one-time):** https://www.creem.io/product/prod_T2ytVQvgiLAWMMxLKnTXU
 
+### How to Retrieve & Activate Your Pro License (3 Steps · 3 Devices + CI)
+
+1. **Copy your key right after payment:** Creem shows your license key immediately on the confirmation page and sends a copy in your receipt email.
+2. **Need to retrieve it later?** Sign in to the [Creem customer portal](https://www.creem.io/login) using the email address you paid with — your past order lists the key.
+3. **Activate once (shared across CLI, MCP & VS Code/Cursor):**
+
 ```bash
-tokenguard activate <YOUR_CREEM_LICENSE_KEY>
+# Check existing status first (read-only, never modifies ~/.tokenguard):
+npx tokenguard-mcp status
+
+# Activate your Creem license key:
+npx tokenguard-mcp activate <YOUR_CREEM_LICENSE_KEY>
+
+# In CI/CD pipelines (no interactive activation needed):
+TOKENGUARD_LICENSE_KEY=<YOUR_CREEM_LICENSE_KEY> npx tokenguard-mcp check . --format sarif
 ```
+
+- **3-device rule:** One perpetual license covers up to **3 separate machines** simultaneously (plus CI runner usage). Reinstalling on the same machine does not consume an extra seat. Before moving to a 4th machine, run `npx tokenguard-mcp deactivate` on an old machine to free a seat.
 
 ---
 
