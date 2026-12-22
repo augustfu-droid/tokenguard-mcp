@@ -77,7 +77,7 @@ Exposed MCP tools:
 ### How to Retrieve & Activate Your Pro License (3 Steps · 3 Devices + CI)
 
 1. **Copy your key right after payment:** Creem shows your license key immediately on the confirmation page and sends a copy in your receipt email.
-2. **Need to retrieve it later?** Sign in to the [Creem customer portal](https://www.creem.io/login) using the email address you paid with — your past order lists the key.
+2. **Need to retrieve it later?** Sign in to the [Creem customer portal](https://www.creem.io/portal/login) using the email address you paid with — your past order lists the key.
 3. **Activate once (shared across CLI, MCP & VS Code/Cursor):**
 
 ```bash

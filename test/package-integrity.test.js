@@ -70,7 +70,8 @@ test('package.json, server.json, plugin manifests, and OIDC release.yml are alig
   for (const page of ['docs/index.html', 'site/index.html']) {
     const html = fs.readFileSync(path.join(ROOT, page), 'utf8');
     assert.ok(html.includes(`tokenguard-mcp@${pkg.version}`), `${page} must reference tokenguard-mcp@${pkg.version}`);
-    assert.ok(html.includes('creem.io/login'), `${page} must include Creem customer portal retrieval steps`);
+    assert.ok(html.includes('creem.io/portal/login'), `${page} must include official Creem customer portal retrieval link`);
+    assert.equal(html.includes('creem.io/login'), false, `${page} must not link to broken creem.io/login`);
   }
   const lock = JSON.parse(fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'));
   assert.equal(lock.version, pkg.version, 'package-lock.json version must match package.json');
