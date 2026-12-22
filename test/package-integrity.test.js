@@ -137,10 +137,11 @@ test('bin entrypoint has zero static imports (Node >=20 guard runs first) and re
 });
 
 test('pricing catalog includes Dec 2026 flagship models alongside legacy aliases', () => {
-  for (const id of ['claude-sonnet-5.5', 'gpt-6.3-astra', 'gemini-4-carbon', 'deepseek-v4-pro', 'qwen4-max', 'claude-sonnet-4']) {
+  for (const id of ['claude-opus-5.6', 'claude-sonnet-5.6', 'claude-sonnet-5.5', 'gpt-6.3-astra', 'gpt-6.2-cyber', 'gemini-4-carbon', 'deepseek-v4-pro', 'deepseek-v4.1-flash', 'qwen4-max', 'claude-sonnet-4']) {
     assert.ok(MODEL_PRICING[id], `Missing model ${id}`);
     const est = estimateCostUsd(100_000, 10_000, id);
     assert.equal(est.model, id);
     assert.ok(est.totalCostUsd > 0);
   }
+  assert.equal(MODEL_PRICING['deepseek-v4.1-flash'].outputPer1M, 0.46);
 });

@@ -7,13 +7,13 @@
     "url": "https://github.com/augustfu-droid/tokenguard-mcp",
     "source": "github"
   },
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://augustfu-droid.github.io/tokenguard-mcp/",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "tokenguard-mcp",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "transport": {
         "type": "stdio"
       },

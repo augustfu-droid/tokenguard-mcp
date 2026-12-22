@@ -1,13 +1,13 @@
 {
   "name": "tokenguard-mcp",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Zero-dependency local prompt token budgeter, repository context packer, and secret-leak guard stdio MCP server.",
   "mcpServers": {
     "tokenguard": {
       "command": "npx",
       "args": [
         "-y",
-        "tokenguard-mcp@1.0.2",
+        "tokenguard-mcp@1.0.3",
         "mcp"
       ]
     }
